@@ -12,8 +12,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: gradle assembleDebug
+      - name: Unzip project
+        run: unzip -q -o '*.zip'
+      - name: Build
+        run: gradle assembleDebug
+        working-directory: HostelTracker
       - uses: actions/upload-artifact@v4
         with:
           name: HostelTracker-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: HostelTracker/app/build/outputs/apk/debug/app-debug.apk
